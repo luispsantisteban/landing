@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IIA – Instituto Internacional de Aprendizaje</title>
+  <meta name="description" content="Aprende inglés, portugués, francés, coreano, japonés y más con profesores certificados. Clases virtuales 24/7 adaptadas a tu horario." />
+  <meta property="og:title" content="IIA – Instituto Internacional de Aprendizaje" />
+  <meta property="og:description" content="Expande tus fronteras con clases virtuales en 7 idiomas. Profesores certificados, horarios flexibles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://iiaedu.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -20,6 +25,7 @@
       --border:  #e5e7eb;
       --white:   #ffffff;
       --radius:  12px;
+      --nav-h:   68px;
     }
 
     html { scroll-behavior: smooth; }
@@ -31,19 +37,42 @@
       line-height: 1.6;
     }
 
+    /* scroll offset so sticky nav doesn't cover anchors */
+    [id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
     /* ─── NAV ─── */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--white);
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 0 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      height: var(--nav-h);
+      transition: box-shadow 0.2s;
     }
+
+    nav.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
 
     .logo {
       display: flex;
@@ -63,6 +92,7 @@
       font-size: 1rem;
       color: var(--white);
       letter-spacing: -0.5px;
+      flex-shrink: 0;
     }
 
     .logo-text {
@@ -71,17 +101,8 @@
       line-height: 1.2;
     }
 
-    .logo-text strong {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--blue);
-    }
-
-    .logo-text span {
-      font-size: 0.7rem;
-      color: var(--muted);
-      font-weight: 400;
-    }
+    .logo-text strong { font-size: 0.95rem; font-weight: 700; color: var(--blue); }
+    .logo-text span   { font-size: 0.7rem; color: var(--muted); font-weight: 400; }
 
     .nav-links {
       display: flex;
@@ -107,36 +128,53 @@
       color: var(--white) !important;
       font-weight: 600 !important;
     }
-
     .nav-cta:hover { background: var(--blue-dk) !important; }
 
     .hamburger {
       display: none;
       flex-direction: column;
+      justify-content: center;
       gap: 5px;
       cursor: pointer;
-      padding: 4px;
+      padding: 6px;
       background: none;
       border: none;
+      width: 36px;
+      height: 36px;
     }
 
     .hamburger span {
-      width: 24px;
+      width: 22px;
       height: 2px;
       background: var(--text);
       border-radius: 2px;
-      transition: 0.3s;
+      transition: transform 0.3s, opacity 0.3s;
+      display: block;
     }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
     /* ─── HERO ─── */
     .hero {
-      background: linear-gradient(135deg, #1a4fcf 0%, #2563eb 50%, #0ea5e9 100%);
+      background: linear-gradient(135deg, #1a4fcf 0%, #2563eb 55%, #0ea5e9 100%);
       color: var(--white);
-      padding: 80px 1.5rem 100px;
+      padding: 90px 1.5rem 110px;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
+
+    .hero-deco {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .hero-deco-1 { width: 400px; height: 400px; top: -120px; left: -100px; }
+    .hero-deco-2 { width: 280px; height: 280px; bottom: -80px; right: -60px; }
+    .hero-deco-3 { width: 160px; height: 160px; top: 40px; right: 15%; }
 
     .hero::before {
       content: '';
@@ -147,7 +185,7 @@
 
     .hero-inner {
       position: relative;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
     }
 
@@ -176,7 +214,7 @@
 
     .hero p {
       font-size: clamp(1rem, 2vw, 1.2rem);
-      opacity: 0.9;
+      opacity: 0.92;
       max-width: 540px;
       margin: 0 auto 2rem;
     }
@@ -199,32 +237,36 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s;
+      font-family: inherit;
     }
 
-    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible {
+      outline: 3px solid #fde68a;
+      outline-offset: 2px;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
 
     .btn-white {
       background: var(--white);
       color: var(--blue);
       box-shadow: 0 4px 14px rgba(0,0,0,0.15);
     }
-
-    .btn-white:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+    .btn-white:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
 
     .btn-outline-white {
       background: transparent;
       color: var(--white);
       border: 2px solid rgba(255,255,255,0.6);
     }
-
-    .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); }
 
     .hero-langs {
       margin-top: 3rem;
       display: flex;
       justify-content: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
@@ -235,18 +277,16 @@
       padding: 0.3rem 0.85rem;
       font-size: 0.82rem;
       font-weight: 500;
+      transition: background 0.15s;
+      cursor: default;
     }
+    .lang-chip:hover { background: rgba(255,255,255,0.25); }
 
     /* ─── WAVE ─── */
-    .wave {
-      display: block;
-      margin-top: -2px;
-      line-height: 0;
-    }
+    .wave { display: block; margin-top: -2px; line-height: 0; }
 
     /* ─── SECTION COMMON ─── */
     section { padding: 80px 1.5rem; }
-
     .container { max-width: 1100px; margin: 0 auto; }
 
     .section-label {
@@ -294,8 +334,8 @@
     }
 
     .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(26,79,207,0.12);
+      transform: translateY(-5px);
+      box-shadow: 0 14px 36px rgba(26,79,207,0.13);
     }
 
     .feature-icon {
@@ -309,18 +349,8 @@
     }
 
     .feature-icon svg { width: 26px; height: 26px; color: var(--white); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    .feature-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .feature-card p {
-      font-size: 0.875rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feature-card p  { font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
 
     /* ─── COURSES ─── */
     .courses { background: #f9fafb; }
@@ -339,30 +369,19 @@
       display: flex;
       align-items: flex-start;
       gap: 1rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      cursor: default;
     }
 
     .course-card:hover {
       border-color: var(--blue);
-      box-shadow: 0 4px 20px rgba(26,79,207,0.1);
+      box-shadow: 0 6px 24px rgba(26,79,207,0.1);
+      transform: translateY(-2px);
     }
 
-    .course-flag {
-      font-size: 2.2rem;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .course-info h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .course-info p {
-      font-size: 0.825rem;
-      color: var(--muted);
-    }
+    .course-flag { font-size: 2.2rem; line-height: 1; flex-shrink: 0; }
+    .course-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .course-info p  { font-size: 0.825rem; color: var(--muted); }
 
     .course-badge {
       margin-left: auto;
@@ -377,15 +396,32 @@
     }
 
     /* ─── EVAL BANNER ─── */
+    .eval-section { background: #f9fafb; padding: 60px 1.5rem; }
+
     .eval-banner {
       background: linear-gradient(135deg, #1a4fcf, #0ea5e9);
       color: var(--white);
       border-radius: 20px;
-      padding: 3rem 2rem;
+      padding: 3.5rem 2rem;
       text-align: center;
       max-width: 800px;
       margin: 0 auto;
+      position: relative;
+      overflow: hidden;
     }
+
+    .eval-banner::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      top: -100px;
+      right: -80px;
+    }
+
+    .eval-banner > * { position: relative; }
 
     .eval-banner h2 {
       font-size: clamp(1.5rem, 3vw, 2.2rem);
@@ -408,56 +444,6 @@
       margin-bottom: 1.25rem;
     }
 
-    /* ─── TESTIMONIALS ─── */
-    .testimonials { background: var(--white); }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .testimonial-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-    }
-
-    .stars {
-      color: #f59e0b;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .testimonial-card blockquote {
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: #374151;
-      margin-bottom: 1.25rem;
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.875rem;
-      color: var(--white);
-      flex-shrink: 0;
-    }
-
-    .author-name { font-weight: 700; font-size: 0.875rem; }
-    .author-course { font-size: 0.775rem; color: var(--muted); }
-
     /* ─── STATS ─── */
     .stats { background: var(--blue); color: var(--white); padding: 60px 1.5rem; }
 
@@ -471,33 +457,185 @@
     }
 
     .stat-number {
-      font-size: 2.5rem;
+      font-size: 2.75rem;
       font-weight: 900;
       line-height: 1;
       margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
     }
 
-    .stat-label { font-size: 0.875rem; opacity: 0.8; }
+    .stat-label { font-size: 0.875rem; opacity: 0.85; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--white); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .testimonial-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .testimonial-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+
+    .stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .testimonial-card blockquote {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #374151;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .author-name   { font-weight: 700; font-size: 0.875rem; }
+    .author-course { font-size: 0.775rem; color: var(--muted); }
+
+    /* ─── PRICING ─── */
+    .pricing { background: #f9fafb; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--blue);
+      border-width: 2px;
+      position: relative;
+    }
+
+    .pricing-popular {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 1rem;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .pricing-tier { font-size: 0.8rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .pricing-price {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.3rem;
+      line-height: 1;
+    }
+
+    .pricing-price .amount { font-size: 2.75rem; font-weight: 900; letter-spacing: -0.03em; }
+    .pricing-price .period { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.3rem; }
+
+    .pricing-desc { font-size: 0.875rem; color: var(--muted); }
+
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+
+    .pricing-features li {
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .pricing-features li::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      background: var(--blue-lt);
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a4fcf' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: 11px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+      width: 100%;
+      justify-content: center;
+      padding: 0.8rem;
+      font-size: 1rem;
+      border-radius: var(--radius);
+    }
+    .btn-blue:hover { background: var(--blue-dk); box-shadow: 0 4px 14px rgba(26,79,207,0.3); }
+
+    .btn-outline-blue {
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      width: 100%;
+      justify-content: center;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border-radius: var(--radius);
+    }
+    .btn-outline-blue:hover { background: var(--blue-lt); }
 
     /* ─── CONTACT ─── */
-    .contact { background: #f9fafb; }
+    .contact { background: var(--white); }
 
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 3rem;
       align-items: start;
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
-    .contact-info h2 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-    }
-
-    .contact-info p { color: var(--muted); margin-bottom: 1.5rem; }
+    .contact-info h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem; }
+    .contact-info p  { color: var(--muted); margin-bottom: 1.5rem; }
 
     .contact-detail {
       display: flex;
@@ -525,6 +663,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
     }
 
     .form-group { margin-bottom: 1rem; }
@@ -547,6 +686,7 @@
       font-family: inherit;
       transition: border-color 0.15s, box-shadow 0.15s;
       outline: none;
+      color: var(--text);
     }
 
     .form-group input:focus,
@@ -558,57 +698,41 @@
 
     .form-group textarea { resize: vertical; min-height: 100px; }
 
-    .btn-blue {
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-submit {
       background: var(--blue);
       color: var(--white);
       width: 100%;
       justify-content: center;
-      padding: 0.8rem;
+      padding: 0.85rem;
       font-size: 1rem;
       border-radius: var(--radius);
+      margin-top: 0.5rem;
     }
-
-    .btn-blue:hover { background: var(--blue-dk); box-shadow: 0 4px 14px rgba(26,79,207,0.3); }
+    .btn-submit:hover { background: var(--blue-dk); box-shadow: 0 4px 14px rgba(26,79,207,0.3); }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
 
     /* ─── FOOTER ─── */
-    footer {
-      background: #111827;
-      color: #9ca3af;
-      padding: 3rem 1.5rem 2rem;
-    }
+    footer { background: #111827; color: #9ca3af; padding: 3.5rem 1.5rem 2rem; }
 
     .footer-grid {
       max-width: 1100px;
-      margin: 0 auto;
+      margin: 0 auto 2.5rem;
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
       gap: 2.5rem;
-      margin-bottom: 2.5rem;
     }
 
     .footer-brand .logo-badge { background: var(--blue); }
     .footer-brand .logo-text strong { color: var(--white); }
     .footer-brand .logo-text span { color: #6b7280; }
-    .footer-brand p { margin-top: 1rem; font-size: 0.875rem; line-height: 1.6; }
+    .footer-brand p { margin-top: 1rem; font-size: 0.875rem; line-height: 1.65; }
 
-    .footer-col h4 {
-      color: var(--white);
-      font-size: 0.875rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
+    .footer-col h4 { color: var(--white); font-size: 0.875rem; font-weight: 700; margin-bottom: 1rem; }
     .footer-col ul { list-style: none; }
-
     .footer-col li { margin-bottom: 0.5rem; }
-
-    .footer-col a {
-      color: #9ca3af;
-      text-decoration: none;
-      font-size: 0.875rem;
-      transition: color 0.15s;
-    }
-
+    .footer-col a  { color: #9ca3af; text-decoration: none; font-size: 0.875rem; transition: color 0.15s; }
     .footer-col a:hover { color: var(--white); }
 
     .footer-bottom {
@@ -624,10 +748,7 @@
       font-size: 0.8rem;
     }
 
-    .social-links {
-      display: flex;
-      gap: 0.75rem;
-    }
+    .social-links { display: flex; gap: 0.75rem; }
 
     .social-links a {
       width: 36px;
@@ -644,27 +765,51 @@
     .social-links a:hover { background: var(--blue); color: var(--white); }
     .social-links svg { width: 16px; height: 16px; fill: currentColor; }
 
+    /* ─── BACK TO TOP ─── */
+    #back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 42px;
+      height: 42px;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(26,79,207,0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      z-index: 99;
+    }
+    #back-to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
+    #back-to-top:hover   { background: var(--blue-dk); }
+    #back-to-top svg     { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
     /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-
-      .nav-links.open {
-        display: flex;
+      .nav-links {
+        display: none;
         flex-direction: column;
         position: absolute;
-        top: 68px;
+        top: var(--nav-h);
         left: 0;
         right: 0;
         background: var(--white);
         border-bottom: 1px solid var(--border);
         padding: 1rem 1.5rem;
         gap: 0.25rem;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
       }
-
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
       .contact-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid  { grid-template-columns: 1fr 1fr; }
+      .form-row     { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -675,19 +820,19 @@
 <body>
 
 <!-- NAV -->
-<nav>
-  <a href="/" class="logo">
-    <div class="logo-badge">IIA</div>
+<nav id="top" role="navigation" aria-label="Navegación principal">
+  <a href="/" class="logo" aria-label="IIA – Inicio">
+    <div class="logo-badge" aria-hidden="true">IIA</div>
     <div class="logo-text">
       <strong>Instituto Internacional</strong>
       <span>de Aprendizaje</span>
     </div>
   </a>
-  <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menú">
+  <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
   </button>
-  <ul class="nav-links">
-    <li><a href="#cursos">Cursos</a></li>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="#features">Cursos</a></li>
     <li><a href="#precios">Precios</a></li>
     <li><a href="#testimonios">Alumnos</a></li>
     <li><a href="#contacto" class="nav-cta btn">¡Inscríbete!</a></li>
@@ -695,16 +840,19 @@
 </nav>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" aria-label="Bienvenida">
+  <div class="hero-deco hero-deco-1" aria-hidden="true"></div>
+  <div class="hero-deco hero-deco-2" aria-hidden="true"></div>
+  <div class="hero-deco hero-deco-3" aria-hidden="true"></div>
   <div class="hero-inner">
-    <div class="hero-pill">🌍 Aprende sin fronteras</div>
-    <h1>¡Bienvenido a <span>IIA</span>!<br>¡Expande tus fronteras!</h1>
-    <p>Clases virtuales con profesores certificados en inglés, portugués, francés, español y más. Aprende a tu ritmo, en tu horario.</p>
-    <div class="hero-btns">
+    <div class="hero-pill reveal">🌍 Aprende sin fronteras</div>
+    <h1 class="reveal reveal-delay-1">¡Bienvenido a <span>IIA</span>!<br>¡Expande tus fronteras!</h1>
+    <p class="reveal reveal-delay-2">Clases virtuales con profesores certificados en inglés, portugués, francés, español y más. Aprende a tu ritmo, en tu horario.</p>
+    <div class="hero-btns reveal reveal-delay-3">
       <a href="#contacto" class="btn btn-white">¡Inscríbete ahora!</a>
-      <a href="#cursos" class="btn btn-outline-white">Ver cursos</a>
+      <a href="#features" class="btn btn-outline-white">Ver cursos</a>
     </div>
-    <div class="hero-langs">
+    <div class="hero-langs reveal reveal-delay-4">
       <span class="lang-chip">🇺🇸 Inglés</span>
       <span class="lang-chip">🇧🇷 Portugués</span>
       <span class="lang-chip">🇫🇷 Francés</span>
@@ -715,109 +863,109 @@
     </div>
   </div>
 </section>
-<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
   <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
 </svg>
 
 <!-- FEATURES -->
-<section class="features" id="cursos">
+<section class="features" id="features">
   <div class="container">
-    <p class="section-label">¿Por qué elegirnos?</p>
-    <h2 class="section-title">Todo lo que necesitas para aprender</h2>
-    <p class="section-sub">Una experiencia de aprendizaje diseñada para que alcances tus metas idiomáticas sin importar dónde estés.</p>
+    <p class="section-label reveal">¿Por qué elegirnos?</p>
+    <h2 class="section-title reveal">Todo lo que necesitas para aprender</h2>
+    <p class="section-sub reveal">Una experiencia de aprendizaje diseñada para que alcances tus metas idiomáticas sin importar dónde estés.</p>
     <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">
+      <div class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
         </div>
         <h3>Profesores Certificados</h3>
         <p>Instructores con certificaciones internacionales y amplia experiencia pedagógica.</p>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
         </div>
         <h3>Variedad de Cursos</h3>
-        <p>7 idiomas disponibles: inglés, portugués, francés, español, coreano, japonés y lengua de señas.</p>
+        <p>7 idiomas: inglés, portugués, francés, español, coreano, japonés y lengua de señas.</p>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
         </div>
         <h3>Clases Personalizadas</h3>
         <p>Programa de estudio adaptado a tus objetivos, nivel y ritmo de aprendizaje.</p>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <h3>Horarios Flexibles</h3>
-        <p>Clases disponibles 24 horas al día para adaptarse a cualquier zona horaria del mundo.</p>
+        <p>Clases disponibles 24 horas al día para adaptarse a cualquier zona horaria.</p>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.899L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
         </div>
         <h3>Clases Virtuales</h3>
-        <p>Aprende desde la comodidad de tu hogar con herramientas de enseñanza de última generación.</p>
+        <p>Aprende desde casa con herramientas de enseñanza de última generación.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- COURSES -->
-<section class="courses">
+<section class="courses" id="cursos">
   <div class="container">
-    <p class="section-label">Idiomas disponibles</p>
-    <h2 class="section-title">Nuestros cursos</h2>
-    <p class="section-sub">Elige el idioma que deseas aprender y empieza hoy mismo con un profesor nativo o certificado.</p>
+    <p class="section-label reveal">Idiomas disponibles</p>
+    <h2 class="section-title reveal">Nuestros cursos</h2>
+    <p class="section-sub reveal">Elige el idioma que deseas aprender y empieza hoy mismo con un profesor nativo o certificado.</p>
     <div class="courses-grid">
-      <div class="course-card">
-        <div class="course-flag">🇺🇸</div>
+      <div class="course-card reveal">
+        <div class="course-flag" aria-hidden="true">🇺🇸</div>
         <div class="course-info">
           <h3>Inglés</h3>
-          <p>Desde principiante hasta avanzado. TOEFL & IELTS prep.</p>
+          <p>Principiante a avanzado. TOEFL &amp; IELTS prep.</p>
         </div>
         <span class="course-badge">Popular</span>
       </div>
-      <div class="course-card">
-        <div class="course-flag">🇧🇷</div>
+      <div class="course-card reveal reveal-delay-1">
+        <div class="course-flag" aria-hidden="true">🇧🇷</div>
         <div class="course-info">
           <h3>Portugués</h3>
           <p>Con hablantes nativos de Brasil y Portugal.</p>
         </div>
         <span class="course-badge">Nuevo</span>
       </div>
-      <div class="course-card">
-        <div class="course-flag">🇫🇷</div>
+      <div class="course-card reveal reveal-delay-2">
+        <div class="course-flag" aria-hidden="true">🇫🇷</div>
         <div class="course-info">
           <h3>Francés</h3>
-          <p>Aprende el idioma del amor y la diplomacia.</p>
+          <p>El idioma del amor y la diplomacia.</p>
         </div>
       </div>
-      <div class="course-card">
-        <div class="course-flag">🇪🇸</div>
+      <div class="course-card reveal">
+        <div class="course-flag" aria-hidden="true">🇪🇸</div>
         <div class="course-info">
           <h3>Español</h3>
           <p>Para hablantes no nativos. Certificación DELE.</p>
         </div>
       </div>
-      <div class="course-card">
-        <div class="course-flag">🇰🇷</div>
+      <div class="course-card reveal reveal-delay-1">
+        <div class="course-flag" aria-hidden="true">🇰🇷</div>
         <div class="course-info">
           <h3>Coreano</h3>
           <p>Aprende Hangul y domina el coreano moderno.</p>
         </div>
       </div>
-      <div class="course-card">
-        <div class="course-flag">🇯🇵</div>
+      <div class="course-card reveal reveal-delay-2">
+        <div class="course-flag" aria-hidden="true">🇯🇵</div>
         <div class="course-info">
           <h3>Japonés</h3>
           <p>Hiragana, Katakana, Kanji y conversación.</p>
         </div>
       </div>
-      <div class="course-card">
-        <div class="course-flag">🤟</div>
+      <div class="course-card reveal">
+        <div class="course-flag" aria-hidden="true">🤟</div>
         <div class="course-info">
           <h3>Lengua de Señas</h3>
           <p>Comunícate con la comunidad sorda hispanohablante.</p>
@@ -829,37 +977,37 @@
 </section>
 
 <!-- EVAL BANNER -->
-<section style="background:#f9fafb; padding: 60px 1.5rem;">
+<section class="eval-section">
   <div class="container">
-    <div class="eval-banner">
+    <div class="eval-banner reveal">
       <div class="timer-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         Menos de 15 minutos
       </div>
       <h2>¿Cuál es tu nivel de inglés?</h2>
-      <p>Realiza nuestra evaluación gratuita y descubre exactamente en qué nivel te encuentras para empezar tu curso ideal.</p>
+      <p>Realiza nuestra evaluación gratuita y descubre exactamente en qué nivel estás para empezar el curso ideal.</p>
       <a href="#contacto" class="btn btn-white">Evalúa tu nivel gratis →</a>
     </div>
   </div>
 </section>
 
 <!-- STATS -->
-<section class="stats">
+<section class="stats" aria-label="Cifras destacadas">
   <div class="stats-grid">
-    <div>
-      <div class="stat-number">500+</div>
+    <div class="reveal">
+      <div class="stat-number" data-target="500">0</div>
       <div class="stat-label">Alumnos activos</div>
     </div>
-    <div>
-      <div class="stat-number">7</div>
+    <div class="reveal reveal-delay-1">
+      <div class="stat-number" data-target="7">0</div>
       <div class="stat-label">Idiomas disponibles</div>
     </div>
-    <div>
+    <div class="reveal reveal-delay-2">
       <div class="stat-number">24/7</div>
       <div class="stat-label">Clases en vivo</div>
     </div>
-    <div>
-      <div class="stat-number">98%</div>
+    <div class="reveal reveal-delay-3">
+      <div class="stat-number" data-target="98" data-suffix="%">0</div>
       <div class="stat-label">Satisfacción</div>
     </div>
   </div>
@@ -868,37 +1016,37 @@
 <!-- TESTIMONIALS -->
 <section class="testimonials" id="testimonios">
   <div class="container">
-    <p class="section-label">Testimonios</p>
-    <h2 class="section-title">Conoce a nuestros alumnos</h2>
-    <p class="section-sub">Historias reales de personas que expandieron sus fronteras con IIA.</p>
+    <p class="section-label reveal">Testimonios</p>
+    <h2 class="section-title reveal">Conoce a nuestros alumnos</h2>
+    <p class="section-sub reveal">Historias reales de personas que expandieron sus fronteras con IIA.</p>
     <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
+      <div class="testimonial-card reveal">
+        <div class="stars" aria-label="5 estrellas">★★★★★</div>
         <blockquote>"Las clases de inglés con IIA cambiaron mi vida profesional. En 6 meses pasé de nivel básico a poder trabajar en una empresa internacional. Los profesores son increíbles."</blockquote>
         <div class="testimonial-author">
-          <div class="avatar" style="background:#1a4fcf">MR</div>
+          <div class="avatar" style="background:#1a4fcf" aria-hidden="true">MR</div>
           <div>
             <div class="author-name">María Rodríguez</div>
             <div class="author-course">Inglés – Nivel Avanzado</div>
           </div>
         </div>
       </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <blockquote>"Siempre quise aprender portugués y con IIA fue posible. Las clases con hablantes nativos hacen una diferencia enorme. Los horarios flexibles se adaptan perfectamente a mi trabajo."</blockquote>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars" aria-label="5 estrellas">★★★★★</div>
+        <blockquote>"Siempre quise aprender portugués y con IIA fue posible. Las clases con hablantes nativos hacen una diferencia enorme. Los horarios flexibles se adaptan a mi trabajo."</blockquote>
         <div class="testimonial-author">
-          <div class="avatar" style="background:#0ea5e9">CL</div>
+          <div class="avatar" style="background:#0ea5e9" aria-hidden="true">CL</div>
           <div>
             <div class="author-name">Carlos López</div>
             <div class="author-course">Portugués – Nivel Intermedio</div>
           </div>
         </div>
       </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <blockquote>"Estoy aprendiendo coreano para conectar con la cultura K-pop y los dramas. IIA tiene los mejores profesores y las clases son muy dinámicas y entretenidas. ¡100% recomendado!"</blockquote>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars" aria-label="5 estrellas">★★★★★</div>
+        <blockquote>"Estoy aprendiendo coreano para conectar con la cultura K-pop. IIA tiene los mejores profesores y las clases son dinámicas y entretenidas. ¡100% recomendado!"</blockquote>
         <div class="testimonial-author">
-          <div class="avatar" style="background:#8b5cf6">AP</div>
+          <div class="avatar" style="background:#8b5cf6" aria-hidden="true">AP</div>
           <div>
             <div class="author-name">Andrea Pérez</div>
             <div class="author-course">Coreano – Nivel Principiante</div>
@@ -909,63 +1057,134 @@
   </div>
 </section>
 
+<!-- PRICING -->
+<section class="pricing" id="precios">
+  <div class="container">
+    <p class="section-label reveal">Precios</p>
+    <h2 class="section-title reveal">Planes para cada estudiante</h2>
+    <p class="section-sub reveal">Elige el plan que mejor se adapte a tus metas. Sin contratos ni compromisos.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Básico</div>
+        <div class="pricing-price">
+          <span class="amount">$29</span>
+          <span class="period">/ mes</span>
+        </div>
+        <p class="pricing-desc">Perfecto para comenzar tu viaje de aprendizaje.</p>
+        <ul class="pricing-features">
+          <li>4 clases individuales al mes</li>
+          <li>1 idioma a elegir</li>
+          <li>Material de estudio incluido</li>
+          <li>Acceso a grabaciones</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-blue">Comenzar gratis →</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <span class="pricing-popular">Más popular</span>
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-price">
+          <span class="amount">$59</span>
+          <span class="period">/ mes</span>
+        </div>
+        <p class="pricing-desc">Para quienes quieren progresar rápidamente.</p>
+        <ul class="pricing-features">
+          <li>12 clases individuales al mes</li>
+          <li>2 idiomas a elegir</li>
+          <li>Evaluación de nivel incluida</li>
+          <li>Material de estudio incluido</li>
+          <li>Acceso a grabaciones</li>
+          <li>Chat con tu profesor</li>
+        </ul>
+        <a href="#contacto" class="btn btn-blue">¡Inscríbete ahora!</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="pricing-tier">Intensivo</div>
+        <div class="pricing-price">
+          <span class="amount">$99</span>
+          <span class="period">/ mes</span>
+        </div>
+        <p class="pricing-desc">Máxima inmersión para resultados acelerados.</p>
+        <ul class="pricing-features">
+          <li>Clases ilimitadas</li>
+          <li>Todos los idiomas disponibles</li>
+          <li>Profesor dedicado</li>
+          <li>Plan personalizado</li>
+          <li>Preparación para certificaciones</li>
+          <li>Soporte prioritario</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-blue">Contactar asesor →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contacto">
   <div class="container">
-    <p class="section-label">Contáctanos</p>
-    <h2 class="section-title">Empieza tu viaje hoy</h2>
-    <p class="section-sub">Completa el formulario y un asesor se comunicará contigo en menos de 24 horas.</p>
+    <p class="section-label reveal">Contáctanos</p>
+    <h2 class="section-title reveal">Empieza tu viaje hoy</h2>
+    <p class="section-sub reveal">Completa el formulario y un asesor se comunicará contigo en menos de 24 horas.</p>
     <div class="contact-grid">
-      <div class="contact-info">
+      <div class="contact-info reveal">
         <h2>¿Listo para expandir tus fronteras?</h2>
-        <p>Nuestro equipo está disponible para ayudarte a elegir el curso perfecto para ti y resolver todas tus dudas.</p>
+        <p>Nuestro equipo está disponible para ayudarte a elegir el curso perfecto y resolver todas tus dudas.</p>
         <div class="contact-detail">
-          <div class="contact-detail-icon">
+          <div class="contact-detail-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .82L5 .82a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
           </div>
           <span>+1 (800) IIA-LEARN</span>
         </div>
         <div class="contact-detail">
-          <div class="contact-detail-icon">
+          <div class="contact-detail-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <span>contacto@iiaedu.com</span>
         </div>
         <div class="contact-detail">
-          <div class="contact-detail-icon">
+          <div class="contact-detail-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <span>Clases disponibles 24/7</span>
         </div>
       </div>
-      <div class="contact-form">
-        <form onsubmit="handleSubmit(event)">
-          <div class="form-group">
-            <label>Nombre completo</label>
-            <input type="text" placeholder="Tu nombre" required />
+      <div class="contact-form reveal reveal-delay-1">
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Nombre</label>
+              <input type="text" id="fname" name="first_name" placeholder="Tu nombre" autocomplete="given-name" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Apellido</label>
+              <input type="text" id="lname" name="last_name" placeholder="Tu apellido" autocomplete="family-name" />
+            </div>
           </div>
           <div class="form-group">
-            <label>Correo electrónico</label>
-            <input type="email" placeholder="tu@email.com" required />
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required />
           </div>
           <div class="form-group">
-            <label>Idioma de interés</label>
-            <select>
+            <label for="phone">Teléfono (opcional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="idioma">Idioma de interés</label>
+            <select id="idioma" name="course">
               <option value="">Selecciona un idioma</option>
-              <option>Inglés</option>
-              <option>Portugués</option>
-              <option>Francés</option>
-              <option>Español</option>
-              <option>Coreano</option>
-              <option>Japonés</option>
-              <option>Lengua de Señas</option>
+              <option value="ingles">Inglés</option>
+              <option value="portugues">Portugués</option>
+              <option value="frances">Francés</option>
+              <option value="espanol">Español</option>
+              <option value="coreano">Coreano</option>
+              <option value="japones">Japonés</option>
+              <option value="senas">Lengua de Señas</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Mensaje (opcional)</label>
-            <textarea placeholder="Cuéntanos sobre tus objetivos de aprendizaje..."></textarea>
+            <label for="mensaje">Mensaje (opcional)</label>
+            <textarea id="mensaje" name="message" placeholder="Cuéntanos sobre tus objetivos de aprendizaje..."></textarea>
           </div>
-          <button type="submit" class="btn btn-blue">Enviar solicitud →</button>
+          <button type="submit" class="btn btn-submit" id="submit-btn">Enviar solicitud →</button>
         </form>
       </div>
     </div>
@@ -976,8 +1195,8 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="/" class="logo">
-        <div class="logo-badge">IIA</div>
+      <a href="/" class="logo" aria-label="IIA – Inicio">
+        <div class="logo-badge" aria-hidden="true">IIA</div>
         <div class="logo-text">
           <strong>Instituto Internacional</strong>
           <span>de Aprendizaje</span>
@@ -999,7 +1218,7 @@
     <div class="footer-col">
       <h4>Institución</h4>
       <ul>
-        <li><a href="#cursos">Nosotros</a></li>
+        <li><a href="#features">Nosotros</a></li>
         <li><a href="#precios">Precios</a></li>
         <li><a href="#testimonios">Alumnos</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -1008,32 +1227,102 @@
     <div class="footer-col">
       <h4>Redes Sociales</h4>
       <ul>
-        <li><a href="https://instagram.com/iiaedu" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://facebook.com/iiaedu" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://instagram.com/iiaedu" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://facebook.com/iiaedu" target="_blank" rel="noopener noreferrer">Facebook</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© 2026 Instituto Internacional de Aprendizaje. Todos los derechos reservados.</span>
     <div class="social-links">
-      <a href="https://instagram.com/iiaedu" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      <a href="https://instagram.com/iiaedu" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
       </a>
-      <a href="https://facebook.com/iiaedu" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      <a href="https://facebook.com/iiaedu" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
       </a>
     </div>
   </div>
 </footer>
 
+<!-- BACK TO TOP -->
+<button id="back-to-top" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
 <script>
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('button[type="submit"]');
-    btn.textContent = '¡Enviado! Nos contactaremos pronto.';
-    btn.style.background = '#16a34a';
-    btn.disabled = true;
+  /* ── Hamburger ── */
+  const btn = document.getElementById('hamburger-btn');
+  const menu = document.getElementById('nav-menu');
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+  document.addEventListener('click', e => {
+    if (!btn.contains(e.target) && !menu.contains(e.target)) {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', false);
+    }
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', false);
+  }));
+
+  /* ── Nav shadow on scroll ── */
+  const nav = document.querySelector('nav');
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 10);
+    backToTop.classList.toggle('visible', y > 400);
+  }, { passive: true });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── Stats counter ── */
+  function animateCounter(el, target, suffix = '') {
+    const duration = 1600;
+    const start = performance.now();
+    const update = now => {
+      const p = Math.min((now - start) / duration, 1);
+      const val = Math.round(p * p * target);
+      el.textContent = (val >= target ? target : val) + suffix;
+      if (p < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
   }
+
+  const statsObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || (target === 500 ? '+' : '');
+        animateCounter(el, target, suffix);
+        statsObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-number[data-target]').forEach(el => statsObserver.observe(el));
+
+  /* ── Contact form ── */
+  document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.textContent = '¡Enviado! Nos contactaremos pronto.';
+    submitBtn.style.background = '#16a34a';
+    submitBtn.disabled = true;
+  });
 </script>
 
 </body>
